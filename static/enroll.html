@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enroll — Voice Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+</head>
+<body>
+<header>
+  <h1>🎙 Voice<span>Attendance</span></h1>
+  <nav>
+    <a href="/">Mark</a>
+    <a href="/enroll.html">Enroll</a>
+    <a href="/sessions.html">Sessions</a>
+    <a href="/settings.html">Settings</a>
+  </nav>
+  <div id="model-status"></div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Add a person</h2>
+    <p class="hint">Create the record first, then record their voice samples below.</p>
+    <div class="row">
+      <input type="text" id="new-name" class="grow" placeholder="Full name">
+      <input type="text" id="new-id" placeholder="Roll no. / employee ID (optional)">
+      <button class="primary" id="add-person">Add</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Record voice samples</h2>
+    <p class="hint">
+      Record at least <b id="min-samples">3</b> samples per person, 4–6 seconds each.
+      Vary it — a different sentence each time, normal speaking volume. Samples recorded
+      in the same room and on the same mic you will use for attendance work best.
+    </p>
+    <div class="row">
+      <select id="person-select" class="grow"></select>
+      <button class="small" id="refresh-people">Refresh</button>
+    </div>
+
+    <div class="record-area">
+      <button class="mic" id="mic" disabled>🎙</button>
+      <div class="level"><div id="level"></div></div>
+      <div class="timer" id="timer">select a person first</div>
+    </div>
+    <div id="enroll-result"></div>
+
+    <div id="sample-list" style="margin-top:16px"></div>
+
+    <details style="margin-top:18px">
+      <summary>Import existing audio files instead</summary>
+      <p class="hint" style="margin-top:10px">
+        WAV, FLAC or OGG. Each file is treated as one sample for the selected person.
+      </p>
+      <input type="file" id="file-input" accept=".wav,.flac,.ogg,audio/*" multiple>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">Enrolled people</h2>
+      <span class="spacer"></span>
+      <button class="small" id="test-voice-toggle">Test a voice</button>
+    </div>
+    <div id="test-panel" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+      <p class="hint">Identify a recording without marking attendance — useful for checking accuracy.</p>
+      <div class="record-area">
+        <button class="mic" id="test-mic">🎙</button>
+        <div class="level"><div id="test-level"></div></div>
+        <div class="timer" id="test-timer">click the mic to start</div>
+      </div>
+      <div id="test-result"></div>
+    </div>
+    <div class="table-wrap" style="margin-top:8px"><table id="people">
+      <thead><tr><th>Name</th><th>ID</th><th>Samples</th><th>Status</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="empty" id="people-empty" hidden>Nobody added yet.</div>
+  </div>
+</main>
+
+<script type="module" src="/js/enroll.js"></script>
+</body>
+</html>

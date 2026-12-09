@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark Attendance — Voice Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+</head>
+<body>
+<header>
+  <h1>🎙 Voice<span>Attendance</span></h1>
+  <nav>
+    <a href="/">Mark</a>
+    <a href="/enroll.html">Enroll</a>
+    <a href="/sessions.html">Sessions</a>
+    <a href="/settings.html">Settings</a>
+  </nav>
+  <div id="model-status"></div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Session</h2>
+    <p class="hint">Attendance is recorded against one open session at a time.</p>
+    <div class="row" id="session-bar">
+      <input type="text" id="session-name" class="grow" placeholder="e.g. CS101 — Monday 9am">
+      <button class="primary" id="start-session">Start new session</button>
+      <button id="close-session" hidden>Close session</button>
+    </div>
+    <div id="session-info" class="hint" style="margin:12px 0 0"></div>
+  </div>
+
+  <div class="card" id="mark-card" hidden>
+    <h2>Speak to mark attendance</h2>
+    <p class="hint">
+      Click the mic, say a full sentence for 3–5 seconds, then click again to stop.
+      Anything can be said — recognition is text-independent.
+    </p>
+    <div class="record-area">
+      <button class="mic" id="mic" title="Start recording">🎙</button>
+      <div class="level"><div id="level"></div></div>
+      <div class="timer" id="timer">click the mic to start</div>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">Roster</h2>
+      <span class="spacer"></span>
+      <span class="hint" id="roster-count" style="margin:0"></span>
+      <button class="small" id="export">Export CSV</button>
+    </div>
+    <div class="table-wrap"><table id="roster">
+      <thead><tr><th>Name</th><th>ID</th><th>Status</th><th>Marked at</th><th>Score</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="empty" id="roster-empty" hidden>No open session.</div>
+  </div>
+</main>
+
+<script type="module" src="/js/mark.js"></script>
+</body>
+</html>

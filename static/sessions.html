@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessions — Voice Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+</head>
+<body>
+<header>
+  <h1>🎙 Voice<span>Attendance</span></h1>
+  <nav>
+    <a href="/">Mark</a>
+    <a href="/enroll.html">Enroll</a>
+    <a href="/sessions.html">Sessions</a>
+    <a href="/settings.html">Settings</a>
+  </nav>
+  <div id="model-status"></div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>All sessions</h2>
+    <p class="hint">Click a session to see who was present and export the record.</p>
+    <div class="table-wrap"><table id="sessions">
+      <thead><tr><th>Session</th><th>Started</th><th>Present</th><th>State</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="empty" id="sessions-empty" hidden>No sessions yet.</div>
+  </div>
+
+  <div class="card" id="detail-card" hidden>
+    <div class="row">
+      <h2 style="margin:0" id="detail-title"></h2>
+      <span class="spacer"></span>
+      <button class="small" id="detail-export">Export CSV</button>
+      <button class="small" id="detail-close">Hide</button>
+    </div>
+    <div class="stat-row" style="margin:16px 0" id="detail-stats"></div>
+    <div class="table-wrap"><table id="detail-roster">
+      <thead><tr><th>Name</th><th>ID</th><th>Status</th><th>Marked at</th><th>Score</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</main>
+
+<script type="module" src="/js/sessions.js"></script>
+</body>
+</html>

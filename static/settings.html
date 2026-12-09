@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — Voice Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+</head>
+<body>
+<header>
+  <h1>🎙 Voice<span>Attendance</span></h1>
+  <nav>
+    <a href="/">Mark</a>
+    <a href="/enroll.html">Enroll</a>
+    <a href="/sessions.html">Sessions</a>
+    <a href="/settings.html">Settings</a>
+  </nav>
+  <div id="model-status"></div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Decision thresholds</h2>
+    <p class="hint">
+      A voice is auto-marked only when its similarity score clears the accept threshold
+      <i>and</i> beats the runner-up by the margin. Raise them to reduce wrong matches,
+      lower them if genuine speakers keep getting rejected.
+    </p>
+    <div class="row">
+      <label class="field">Accept threshold
+        <input type="number" id="accept" step="0.01" min="0" max="1" style="width:110px">
+      </label>
+      <label class="field">Margin over runner-up
+        <input type="number" id="margin" step="0.01" min="0" max="1" style="width:110px">
+      </label>
+      <button class="primary" id="save" style="align-self:flex-end">Save</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">Calibrate on your own voices</h2>
+      <span class="spacer"></span>
+      <button class="primary" id="run-eval">Run evaluation</button>
+    </div>
+    <p class="hint" style="margin-top:8px">
+      Holds out each enrolled sample in turn and scores it against everyone, giving a
+      realistic picture of how separable your enrolled voices actually are. Needs at
+      least 2 people with 2+ samples each.
+    </p>
+    <div id="eval-result"></div>
+  </div>
+
+  <div class="card">
+    <h2>Maintenance</h2>
+    <p class="hint">
+      Rebuild recomputes every stored voiceprint from its archived recording. Run it after
+      changing the encoder model — embeddings from different models are not comparable.
+    </p>
+    <div class="row">
+      <button id="reembed">Rebuild all voiceprints</button>
+    </div>
+    <div id="reembed-result" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>System</h2>
+    <pre id="health">loading…</pre>
+  </div>
+</main>
+
+<script type="module" src="/js/settings.js"></script>
+</body>
+</html>
